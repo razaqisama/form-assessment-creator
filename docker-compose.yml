@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: assessment-db
+    environment:
+      - POSTGRES_DB=assessment
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: assessment-backend
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      - LOG_LEVEL=info
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/assessment
+      - SEED_DB=true
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: assessment-webapp-v1/Dockerfile
+    container_name: assessment-web
+    environment:
+      - NODE_ENV=production
+      - API_URL=http://backend:4000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

@@ -1,0 +1,9 @@
+{
+  "name": "test-assessment-monorepo",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "assessment-webapp-v1",
+    "shared"
+  ]
+}

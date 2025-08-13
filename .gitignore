@@ -1,0 +1,30 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/dist/
+**/build/
+
+# Next.js
+**/.next/
+**/.vercel/
+
+# Cache
+**/.turbo/
+**/.cache/
+
+# Logs and coverage
+**/*.log
+**/coverage/
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment files (keep examples)
+*.env
+*.env.*
+**/.env
+**/.env.*
+!.env.example
